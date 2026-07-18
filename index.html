@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Portfolio de OBA VERCHY Fresnel Alphonse — développeur fullstack à Brazzaville. HTML, CSS, JavaScript, Git."
+    />
+    <title>OBA VERCHY - Développeur Fullstack</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Interrupteur du thème : caché, piloté par le label 🌙 -->
+    <input
+      class="switch"
+      type="checkbox"
+      id="theme-switch"
+      aria-label="Activer le mode sombre"
+    />
+
+    <header class="site-header">
+      <div class="container">
+        <nav class="nav" aria-label="Navigation principale">
+          <!-- Interrupteur du menu : caché, piloté par le label burger -->
+          <input
+            class="switch"
+            type="checkbox"
+            id="nav-switch"
+            aria-label="Ouvrir le menu"
+          />
+
+          <a class="brand" href="#hero">OV<span>.</span></a>
+
+          <ul class="menu">
+            <li><a href="#about">À propos</a></li>
+            <li><a href="#skills">Compétences</a></li>
+            <li><a href="#projects">Projets</a></li>
+            <li><a href="#experience">Expérience</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+
+          <div class="nav-right">
+            <label class="theme-toggle" for="theme-switch">
+              <span class="icon-moon" aria-hidden="true">🌙</span>
+              <span class="icon-sun" aria-hidden="true">☀️</span>
+            </label>
+            <label class="burger" for="nav-switch">
+              <span aria-hidden="true"></span>
+              <span aria-hidden="true"></span>
+              <span aria-hidden="true"></span>
+            </label>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- ---------- 1. HERO ---------- -->
+      <section class="hero" id="hero">
+        <div class="container hero-inner">
+          <div class="hero-text reveal">
+            <h1>OBA VERCHY<br />Fresnel Alphonse</h1>
+            <p class="hero-role">Développeur fullstack · Brazzaville</p>
+            <p class="hero-desc">
+              Je construis des interfaces claires, rapides et accessibles —
+              pensées d'abord pour le mobile.
+            </p>
+            <div class="hero-actions">
+              <a class="btn" href="#projects">Voir mes projets</a>
+              <a class="btn btn-ghost" href="#contact">Me contacter</a>
+            </div>
+          </div>
+
+          <figure class="hero-photo reveal">
+            <img
+              src="images/avatar.JPG"
+              alt="Portrait de OBA VERCHY"
+              width="600"
+              height="600"
+            />
+          </figure>
+        </div>
+      </section>
+
+      <!-- ---------- 2. ABOUT ---------- -->
+      <section class="section" id="about">
+        <div class="container">
+          <p class="section-label reveal">01 — À propos</p>
+          <h2 class="section-title reveal">Qui suis-je</h2>
+
+          <div class="about-grid">
+            <div class="reveal">
+              <p>
+                Développeur Full-Stack junior passionné par la création de
+                solutions numériques, je conçois des applications web et mobiles
+                modernes en combinant performance, expérience utilisateur et
+                qualité du code.
+              </p>
+
+              <p>
+                Mon parcours m'a permis de travailler sur différents projets
+                concrets, allant des plateformes web aux applications métier. Je
+                développe principalement avec JavaScript, TypeScript, React,
+                Next.js, React Native, Node.js et j'explore également
+                l'architecture backend, les bases de données et le DevOps.
+              </p>
+
+              <p>
+                En formation chez <strong>Akieni Academy</strong>, je continue constamment
+                à apprendre et à améliorer mes compétences afin de devenir un
+                développeur capable de créer des applications complètes, de la
+                conception jusqu'au déploiement en production.
+              </p>
+            </div>
+
+            <ul class="about-facts reveal">
+              <li><strong>6+</strong><span>projets livrés</span></li>
+              <li><strong>2 ans</strong><span>de pratique</span></li>
+              <li><strong>100 %</strong><span>mobile-first</span></li>
+              <li><strong>FR / EN / IT</strong><span>langues</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---------- 3. SKILLS ---------- -->
+      <section class="section section-alt" id="skills">
+        <div class="container">
+          <p class="section-label reveal">02 — Compétences</p>
+          <h2 class="section-title reveal">Ce que je maîtrise</h2>
+
+          <div class="skills-grid">
+            <div class="skill reveal">
+              <div class="skill-head">
+                <span>HTML5 sémantique</span>
+                <span>95 %</span>
+              </div>
+              <div class="bar"><span style="--level: 95%"></span></div>
+            </div>
+
+            <div class="skill reveal">
+              <div class="skill-head">
+                <span>CSS / Flexbox / Grid</span>
+                <span>90 %</span>
+              </div>
+              <div class="bar"><span style="--level: 90%"></span></div>
+            </div>
+
+            <div class="skill reveal">
+              <div class="skill-head">
+                <span>Responsive &amp; mobile-first</span>
+                <span>88 %</span>
+              </div>
+              <div class="bar"><span style="--level: 88%"></span></div>
+            </div>
+
+            <div class="skill reveal">
+              <div class="skill-head">
+                <span>JavaScript</span>
+                <span>15 %</span>
+              </div>
+              <div class="bar"><span style="--level: 15%"></span></div>
+            </div>
+
+            <div class="skill reveal">
+              <div class="skill-head">
+                <span>Git / GitHub</span>
+                <span>80 %</span>
+              </div>
+              <div class="bar"><span style="--level: 80%"></span></div>
+            </div>
+
+            <div class="skill reveal">
+              <div class="skill-head">
+                <span>Accessibilité (WCAG)</span>
+                <span>70 %</span>
+              </div>
+              <div class="bar"><span style="--level: 70%"></span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---------- 4. PROJETS ---------- -->
+      <section class="section" id="projects">
+        <div class="container">
+          <p class="section-label reveal">03 — Projets</p>
+          <h2 class="section-title reveal">Ce que j'ai construit</h2>
+
+          <!-- Filtres : boutons radio cachés, lus par le CSS avec :has() -->
+          <fieldset class="project-filters reveal">
+            <legend class="sr-only">Filtrer les projets par technologie</legend>
+
+            <input
+              class="filter-input"
+              type="radio"
+              name="tech"
+              id="t-all"
+              checked
+            />
+            <label class="chip" for="t-all">Tous</label>
+
+            <input
+              class="filter-input"
+              type="radio"
+              name="tech"
+              id="t-flexbox"
+            />
+            <label class="chip" for="t-flexbox">Flexbox</label>
+
+            <input class="filter-input" type="radio" name="tech" id="t-grid" />
+            <label class="chip" for="t-grid">Grid</label>
+
+            <input
+              class="filter-input"
+              type="radio"
+              name="tech"
+              id="t-responsive"
+            />
+            <label class="chip" for="t-responsive">Responsive</label>
+
+            <input class="filter-input" type="radio" name="tech" id="t-css" />
+            <label class="chip" for="t-css">CSS pur</label>
+          </fieldset>
+
+          <div class="projects">
+            <article class="project reveal" data-tech="flexbox css">
+              <img
+                src="images/nav.png"
+                alt="Aperçu du projet Navigation Flexbox"
+                width="520"
+                height="320"
+              />
+              <div class="project-body">
+                <h3>Navigation responsive</h3>
+                <p>
+                  Barre de navigation Flexbox avec menu burger animé et dark
+                  mode.
+                </p>
+                <ul class="tags">
+                  <li>HTML</li>
+                  <li>Flexbox</li>
+                  <li>CSS pur</li>
+                </ul>
+              </div>
+              <div class="project-overlay">
+                <p>
+                  Logo, menu et bouton d'action alignés au `space-between`. Sous
+                  768px, le menu passe en colonne derrière un burger animé. Le
+                  logo rétrécit au scroll, et la préférence de thème est retenue
+                  d'une visite à l'autre.
+                </p>
+              </div>
+            </article>
+
+            <article class="project reveal" data-tech="grid css">
+              <img
+                src="images/thumb-galerie.svg"
+                alt="Aperçu du projet Galerie Grid"
+                width="520"
+                height="320"
+                loading="lazy"
+              />
+              <div class="project-body">
+                <h3>Galerie photo Congo</h3>
+                <p>
+                  Galerie CSS Grid avec image mise en avant, lightbox et
+                  filtres.
+                </p>
+                <ul class="tags">
+                  <li>CSS Grid</li>
+                  <li>CSS pur</li>
+                </ul>
+              </div>
+              <div class="project-overlay">
+                <p>
+                  Grille 3 colonnes où la première image occupe 2 colonnes et 2
+                  lignes (`grid-column: span 2`). Overlay au hover, lightbox au
+                  clic, filtre par catégorie, et repli en 1 colonne sur mobile
+                  où le hover n'existe pas.
+                </p>
+              </div>
+            </article>
+
+            <article class="project reveal" data-tech="grid flexbox css">
+              <img
+                src="images/thumb-dashboard.svg"
+                alt="Aperçu du projet Dashboard Admin"
+                width="520"
+                height="320"
+                loading="lazy"
+              />
+              <div class="project-body">
+                <h3>Dashboard admin</h3>
+                <p>
+                  Back-office complet : sidebar repliable, stats, tableau,
+                  graphiques.
+                </p>
+                <ul class="tags">
+                  <li>Grid</li>
+                  <li>Flexbox</li>
+                  <li>Dark mode</li>
+                </ul>
+              </div>
+              <div class="project-overlay">
+                <p>
+                  Grid pour le squelette (sidebar + contenu), Flexbox pour
+                  l'empilement vertical et la barre du haut. Les graphiques sont
+                  en CSS pur (`conic-gradient` pour le donut, barres en flex) —
+                  aucune librairie.
+                </p>
+              </div>
+            </article>
+
+            <article class="project reveal" data-tech="responsive css grid">
+              <img
+                src="images/thumb-shop.svg"
+                alt="Aperçu du projet Mboka Market"
+                width="520"
+                height="320"
+                loading="lazy"
+              />
+              <div class="project-body">
+                <h3>Mboka Market</h3>
+                <p>
+                  E-commerce 6 pages : catalogue, panier persistant, checkout
+                  validé.
+                </p>
+                <ul class="tags">
+                  <li>Responsive</li>
+                  <li>CSS pur</li>
+                  <li>Mobile-first</li>
+                </ul>
+              </div>
+              <div class="project-overlay">
+                <p>
+                  Boutique d'artisanat congolais. Le panier vit dans
+                  `localStorage` et suit l'utilisateur d'une page à l'autre.
+                  Mobile-first strict : aucune règle `max-width`, uniquement des
+                  `min-width`.
+                </p>
+              </div>
+            </article>
+
+            <article class="project reveal" data-tech="responsive flexbox">
+              <img
+                src="images/thumb-salon.svg"
+                alt="Aperçu du projet Beauté Nzela"
+                width="520"
+                height="320"
+                loading="lazy"
+              />
+              <div class="project-body">
+                <h3>Beauté Nzela</h3>
+                <p>
+                  Site vitrine d'un salon de coiffure de Bacongo, déployé sur
+                  GitHub Pages.
+                </p>
+                <ul class="tags">
+                  <li>HTML</li>
+                  <li>CSS</li>
+                  <li>Responsive</li>
+                </ul>
+              </div>
+              <div class="project-overlay">
+                <p>
+                  Trois pages, une identité (prune / rose / or), un formulaire
+                  de rendez-vous validé côté client. Premier projet mis en ligne
+                  pour un vrai commerce du quartier.
+                </p>
+              </div>
+            </article>
+
+            <article class="project reveal" data-tech="responsive">
+              <img
+                src="images/thumb-menu.svg"
+                alt="Aperçu du projet Menu Resto"
+                width="520"
+                height="320"
+                loading="lazy"
+              />
+              <div class="project-body">
+                <h3>Menu de restaurant</h3>
+                <p>
+                  Carte d'un restaurant congolais : pondu, makayabu, jus de
+                  bissap.
+                </p>
+                <ul class="tags">
+                  <li>HTML</li>
+                  <li>CSS</li>
+                </ul>
+              </div>
+              <div class="project-overlay">
+                <p>
+                  Mon premier projet sérieux en HTML/CSS : structurer une vraie
+                  carte, avec des photos, des prix et une hiérarchie de titres
+                  qui tient debout pour un lecteur d'écran.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---------- 5. EXPÉRIENCE ---------- -->
+      <section class="section section-alt" id="experience">
+        <div class="container">
+          <p class="section-label reveal">04 — Parcours</p>
+          <h2 class="section-title reveal">Expérience &amp; formation</h2>
+
+          <ol class="timeline">
+            <li class="reveal">
+              <span class="date">2026</span>
+              <h3>Akieni Academy — Phase 2</h3>
+              <p>
+                HTML, CSS &amp; Git. Flexbox, Grid, responsive design, workflow
+                Git et déploiement. 9 projets réalisés dans un cadre educatif.
+              </p>
+            </li>
+
+            <li class="reveal">
+              <span class="date">2025 → aujourd'hui</span>
+              <h3>Développeur fullstack — freelance</h3>
+              <p>
+                Sites vitrines pour des commerces de Brazzaville : salon de
+                coiffure, restaurant, boutique de mode. Cadrage du besoin,
+                intégration, mise en ligne, formation du client.
+              </p>
+            </li>
+
+            <li class="reveal">
+              <span class="date">2024</span>
+              <h3>Étudiant en informatique</h3>
+              <p>
+                Bases de l'algorithmique, des réseaux et des bases de données.
+              </p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ---------- 6. CONTACT ---------- -->
+      <section class="section" id="contact">
+        <div class="container">
+          <p class="section-label reveal">05 — Contact</p>
+          <h2 class="section-title reveal">Travaillons ensemble</h2>
+
+          <div class="contact-grid">
+            <!-- Validation par le navigateur : required + type suffisent, aucun JavaScript -->
+            <form
+              class="contact-form reveal"
+              action="mailto:killbleur@gmail.com"
+              method="post"
+              enctype="text/plain"
+            >
+              <div class="field">
+                <label for="name">Nom *</label>
+                <input
+                  id="name"
+                  name="name"
+                  type="text"
+                  required
+                  autocomplete="name"
+                />
+              </div>
+
+              <div class="field">
+                <label for="email">Email *</label>
+                <input
+                  id="email"
+                  name="email"
+                  type="email"
+                  required
+                  autocomplete="email"
+                />
+              </div>
+
+              <div class="field">
+                <label for="message">Message *</label>
+                <textarea
+                  id="message"
+                  name="message"
+                  required
+                  placeholder="Parlez-moi de votre projet…"
+                ></textarea>
+              </div>
+
+              <button class="btn btn-block" type="submit">Envoyer</button>
+            </form>
+
+            <aside class="contact-info reveal">
+              <h3>Ou directement</h3>
+              <ul>
+                <li>
+                  ✉️
+                  <a href="mailto:killbleur@gmail.com">killbleur@gmail.com</a>
+                </li>
+                <li>
+                  🐙 <a href="https://github.com/verchy1">github.com/verchy1</a>
+                </li>
+                <li>📍 Brazzaville, République du Congo</li>
+              </ul>
+              <p class="availability">
+                <span class="dot" aria-hidden="true"></span>
+                Disponible pour des missions fullstack
+              </p>
+            </aside>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>© 2026 OBA VERCHY Fresnel Alphonse</p>
+        <ul class="socials">
+          <li><a href="https://github.com/verchy1">GitHub</a></li>
+          <li><a href="#">LinkedIn</a></li>
+          <li><a href="#">Twitter</a></li>
+          <li><a href="mailto:killbleur@gmail.com">Email</a></li>
+        </ul>
+      </div>
+    </footer>
+  </body>
+</html>

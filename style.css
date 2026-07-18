@@ -1,0 +1,847 @@
+/* ============================================================
+   PORTFOLIO — OBA VERCHY
+   Mobile-first. Palette : encre / indigo / menthe.
+   ============================================================ */
+
+:root {
+  --bg: #f7f9fd;
+  --bg-alt: #eef2f9;
+  --surface: #ffffff;
+  --ink: #0f1c30;
+  --indigo: #3352d6;
+  --indigo-dark: #2740ad;
+  --mint: #17a67c;
+  --text: #0f1c30;
+  --muted: #5b6b83;
+  --border: #dfe6f2;
+  --radius: 18px;
+  --shadow: 0 18px 44px rgba(15, 28, 48, 0.1);
+}
+
+/* Dark mode : le <body> réagit à la case #theme-switch via :has().
+   C'est ce qui remplace le JavaScript. */
+body:has(#theme-switch:checked) {
+  --bg: #0b1220;
+  --bg-alt: #0f1a2e;
+  --surface: #14203a;
+  --ink: #eaf1ff;
+  --indigo: #7c96ff;
+  --indigo-dark: #6480f0;
+  --mint: #3fd0a3;
+  --text: #eaf1ff;
+  --muted: #93a4bd;
+  --border: #24314c;
+  --shadow: 0 18px 44px rgba(0, 0, 0, 0.4);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  overflow-x: hidden;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+a {
+  color: var(--indigo);
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+.container {
+  width: 100%;
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Les commandes cachées (menu, thème, filtres) : invisibles,
+   mais toujours focusables au clavier. Elles remplacent le JavaScript. */
+.switch,
+.filter-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Animations au scroll, en CSS pur ----------
+   Par défaut tout est visible : c'est le comportement sûr.
+   Là où le navigateur sait animer en fonction du scroll
+   (animation-timeline), on ajoute l'apparition en fondu. */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: fade-up linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 28%;
+    }
+  }
+}
+
+/* ---------- Header ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 14px 0;
+}
+
+.brand {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--text);
+  text-decoration: none;
+  letter-spacing: -1px;
+}
+
+.brand span {
+  color: var(--mint);
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--surface);
+  cursor: pointer;
+  transition: transform 0.25s ease;
+}
+
+.theme-toggle:hover {
+  transform: rotate(-15deg);
+}
+
+/* Lune en clair, soleil en sombre */
+.icon-sun {
+  display: none;
+}
+
+body:has(#theme-switch:checked) .icon-moon {
+  display: none;
+}
+
+body:has(#theme-switch:checked) .icon-sun {
+  display: block;
+}
+
+#theme-switch:focus-visible ~ .site-header .theme-toggle,
+#nav-switch:focus-visible ~ .nav-right .burger {
+  outline: 2px solid var(--indigo);
+  outline-offset: 2px;
+}
+
+.burger {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.burger span {
+  height: 2px;
+  background: var(--text);
+  border-radius: 2px;
+  transition: transform 0.3s ease, opacity 0.2s ease;
+}
+
+#nav-switch:checked ~ .nav-right .burger span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+#nav-switch:checked ~ .nav-right .burger span:nth-child(2) {
+  opacity: 0;
+}
+
+#nav-switch:checked ~ .nav-right .burger span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+.menu {
+  flex-basis: 100%;
+  display: flex;
+  flex-direction: column;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+}
+
+/* La case cochée déplie le menu */
+#nav-switch:checked ~ .menu {
+  max-height: 320px;
+}
+
+.menu a {
+  padding: 13px 4px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.menu a:hover {
+  color: var(--text);
+}
+
+/* ---------- Boutons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 28px;
+  border: none;
+  border-radius: 999px;
+  background: var(--indigo);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.btn:hover {
+  background: var(--indigo-dark);
+  transform: translateY(-2px);
+}
+
+.btn-ghost {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.btn-ghost:hover {
+  background: var(--surface);
+}
+
+.btn-block {
+  width: 100%;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  padding: 56px 0 64px;
+}
+
+.hero-inner {
+  display: grid;
+  gap: 32px;
+  align-items: center;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--mint) 15%, transparent);
+  color: var(--mint);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.hero h1 {
+  margin: 16px 0 8px;
+  font-size: 2.2rem;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -1px;
+}
+
+.hero-role {
+  color: var(--indigo);
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+
+.hero-desc {
+  color: var(--muted);
+  margin-bottom: 26px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.hero-photo img {
+  width: 100%;
+  max-width: 340px;
+  margin: 0 auto;
+  border-radius: 28px;
+  box-shadow: var(--shadow);
+}
+
+/* ---------- Sections ---------- */
+.section {
+  padding: 64px 0;
+}
+
+.section-alt {
+  background: var(--bg-alt);
+}
+
+.section-label {
+  color: var(--mint);
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+}
+
+.section-title {
+  margin: 6px 0 32px;
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+/* About */
+.about-grid {
+  display: grid;
+  gap: 28px;
+}
+
+.about-grid p {
+  margin-bottom: 14px;
+  color: var(--muted);
+}
+
+.about-facts {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  align-content: start;
+}
+
+.about-facts li {
+  padding: 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.about-facts strong {
+  display: block;
+  font-size: 1.5rem;
+  color: var(--indigo);
+}
+
+.about-facts span {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+/* Skills */
+.skills-grid {
+  display: grid;
+  gap: 22px;
+}
+
+.skill-head {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.skill-head span:last-child {
+  color: var(--muted);
+}
+
+.bar {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--border);
+  overflow: hidden;
+}
+
+/* La barre se remplit à l'ouverture de la page (animation CSS, pas de JS) */
+@keyframes fill-bar {
+  from {
+    width: 0;
+  }
+  to {
+    width: var(--level);
+  }
+}
+
+.bar span {
+  display: block;
+  width: var(--level);
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--indigo), var(--mint));
+  animation: fill-bar 1.1s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar span {
+    animation: none;
+  }
+}
+
+/* Projets */
+.project-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 26px;
+  border: none;
+}
+
+.chip {
+  display: inline-block;
+  padding: 8px 18px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.chip:hover {
+  border-color: var(--indigo);
+  color: var(--indigo);
+}
+
+/* Le label qui suit le radio coché prend l'état actif */
+.filter-input:checked + .chip {
+  background: var(--indigo);
+  border-color: var(--indigo);
+  color: #fff;
+}
+
+.filter-input:focus-visible + .chip {
+  outline: 2px solid var(--indigo);
+  outline-offset: 2px;
+}
+
+/* ---------- Le filtrage : :has() lit le radio coché ---------- */
+#projects:has(#t-flexbox:checked) .project:not([data-tech~='flexbox']),
+#projects:has(#t-grid:checked) .project:not([data-tech~='grid']),
+#projects:has(#t-responsive:checked) .project:not([data-tech~='responsive']),
+#projects:has(#t-css:checked) .project:not([data-tech~='css']) {
+  display: none;
+}
+
+.projects {
+  display: grid;
+  gap: 22px;
+}
+
+.project {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition: opacity 0.6s ease, transform 0.6s ease, box-shadow 0.3s ease;
+}
+
+.project:hover {
+  box-shadow: var(--shadow);
+}
+
+.project > img {
+  width: 100%;
+  aspect-ratio: 13 / 8;
+  object-fit: cover;
+}
+
+.project-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 8px;
+  padding: 22px;
+}
+
+.project h3 {
+  font-size: 1.2rem;
+}
+
+.project-body > p {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.tags li {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--bg-alt);
+  color: var(--muted);
+  font-size: 0.76rem;
+  font-weight: 500;
+}
+
+.project-links {
+  display: flex;
+  gap: 18px;
+  margin-top: auto;
+  padding-top: 12px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.project-links a {
+  text-decoration: none;
+}
+
+/* Overlay : la description longue, au hover (desktop uniquement) */
+.project-overlay {
+  display: none;
+}
+
+/* Timeline */
+.timeline {
+  position: relative;
+  padding-left: 26px;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  left: 6px;
+  width: 2px;
+  background: var(--border);
+}
+
+.timeline li {
+  position: relative;
+  padding-bottom: 30px;
+}
+
+.timeline li::before {
+  content: '';
+  position: absolute;
+  top: 9px;
+  left: -26px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--indigo);
+  border: 3px solid var(--bg-alt);
+}
+
+.timeline .date {
+  color: var(--mint);
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.timeline h3 {
+  margin: 2px 0 6px;
+  font-size: 1.15rem;
+}
+
+.timeline p {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* Contact */
+.contact-grid {
+  display: grid;
+  gap: 24px;
+}
+
+.contact-form,
+.contact-info {
+  padding: 26px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.field label {
+  font-weight: 500;
+  font-size: 0.92rem;
+}
+
+.field input,
+.field textarea {
+  min-height: 48px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+  color: inherit;
+}
+
+.field textarea {
+  min-height: 130px;
+  resize: vertical;
+}
+
+.field input:focus-visible,
+.field textarea:focus-visible {
+  outline: 2px solid var(--indigo);
+  outline-offset: 1px;
+}
+
+/* Validation native : le navigateur bloque l'envoi si un champ requis manque.
+   :user-invalid n'apparaît qu'une fois le champ quitté, pas pendant la saisie. */
+.field input:user-invalid,
+.field textarea:user-invalid {
+  border-color: #d9534f;
+}
+
+.field input:user-valid,
+.field textarea:user-valid {
+  border-color: var(--mint);
+}
+
+.contact-info h3 {
+  margin-bottom: 14px;
+}
+
+.contact-info li {
+  padding: 7px 0;
+  color: var(--muted);
+}
+
+.availability {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.availability .dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--mint);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--mint) 22%, transparent);
+}
+
+/* Footer */
+.site-footer {
+  padding: 28px 0;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.site-footer .container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+}
+
+.socials {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 18px;
+}
+
+.socials a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.socials a:hover {
+  color: var(--indigo);
+}
+
+/* ============================================================
+   TABLETTE — 768px
+   ============================================================ */
+@media (min-width: 768px) {
+  .hero {
+    padding: 80px 0 90px;
+  }
+
+  .hero-inner {
+    grid-template-columns: 1.15fr 1fr;
+  }
+
+  .hero h1 {
+    font-size: 3rem;
+  }
+
+  .section-title {
+    font-size: 2.2rem;
+  }
+
+  .about-grid {
+    grid-template-columns: 1.4fr 1fr;
+  }
+
+  .skills-grid {
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: 36px;
+  }
+
+  .projects {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .contact-grid {
+    grid-template-columns: 1.4fr 1fr;
+  }
+
+  .site-footer .container {
+    flex-direction: row;
+    justify-content: space-between;
+    text-align: left;
+  }
+}
+
+/* ============================================================
+   DESKTOP — 1024px : nav dépliée, overlay au hover
+   ============================================================ */
+@media (min-width: 1024px) {
+  .burger {
+    display: none;
+  }
+
+  .menu {
+    flex-basis: auto;
+    flex-direction: row;
+    gap: 30px;
+    max-height: none;
+    overflow: visible;
+  }
+
+  .menu a {
+    padding: 6px 0;
+    border-top: none;
+  }
+
+  .projects {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .hero h1 {
+    font-size: 3.6rem;
+  }
+
+  /* La description longue apparaît au survol — impossible au doigt,
+     c'est pourquoi elle est réservée au desktop */
+  .project-overlay {
+    display: flex;
+    position: absolute;
+    inset: 0;
+    align-items: center;
+    padding: 26px;
+    background: color-mix(in srgb, var(--ink) 92%, transparent);
+    color: #e8eefb;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+  }
+
+  .project-overlay p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+
+  .project:hover .project-overlay,
+  .project:focus-within .project-overlay {
+    opacity: 1;
+  }
+}
